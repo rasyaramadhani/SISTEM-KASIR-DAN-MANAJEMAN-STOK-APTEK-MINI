@@ -1,8 +1,21 @@
+"""data_manager.py - Membaca dan menyimpan data CSV.
+
+Semua proses baca/tulis file ada di sini. Modul lain tidak perlu tahu
+cara kerja file CSV; cukup memanggil fungsi seperti baca_obat() dan
+simpan_obat(). File ini tidak meng-import modul proyek lain.
+
+Data di memori berbentuk list berisi dictionary. Contoh:
+    [{"kode": "OBT001", "nama": "Paracetamol", "harga": 5000,
+      "stok": 100, "exp": "2027-12-31"}]
+"""
+
 import csv
 import os
 
+# Folder data/ berada di sebelah file ini, jadi program bisa dijalankan dari mana saja.
 FOLDER_DATA = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data")
 
+# Nama file CSV -> urutan kolomnya (baris pertama / header).
 KOLOM = {
     "obat.csv": ["kode", "nama", "harga", "stok", "exp"],
     "admin.csv": ["username", "password_hash", "role"],
@@ -46,6 +59,7 @@ def baca_csv(nama_file):
     Jika file gagal dibaca, pesan error ditampilkan dan hasilnya list kosong.
     """
     try:
+        # utf-8-sig membuang karakter BOM jika file pernah disimpan dari Excel.
         with open(lokasi_file(nama_file), "r", newline="", encoding="utf-8-sig") as berkas:
             return list(csv.DictReader(berkas))
     except FileNotFoundError:

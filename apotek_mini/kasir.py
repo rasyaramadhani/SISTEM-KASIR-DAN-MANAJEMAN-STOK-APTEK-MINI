@@ -1,3 +1,15 @@
+"""kasir.py - Transaksi kasir: keranjang, pembayaran, stok, dan struk.
+
+Dibagi dua bagian:
+  1. Fungsi logika (hitung_total, cek_stok, kurangi_stok, ...) -> hanya
+     menghitung dan mengembalikan nilai (return), tanpa input/print.
+  2. Fungsi tampilan (tampilkan_keranjang, cetak_struk, menu_kasir) -> yang
+     berinteraksi dengan pengguna.
+
+Keranjang = list berisi dictionary:
+    {"kode": "OBT001", "nama": "Paracetamol", "harga": 5000, "jumlah": 3, "subtotal": 15000}
+"""
+
 from datetime import datetime
 
 import data_manager
@@ -6,6 +18,10 @@ import validator
 
 LEBAR_STRUK = 44
 
+
+# ---------------------------------------------------------------------------
+# Logika perhitungan (tanpa input/print)
+# ---------------------------------------------------------------------------
 def hitung_subtotal(harga, jumlah):
     """Subtotal = harga satuan x jumlah beli."""
     return harga * jumlah

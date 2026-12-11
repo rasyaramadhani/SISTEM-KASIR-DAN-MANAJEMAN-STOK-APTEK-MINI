@@ -1,3 +1,12 @@
+"""auth.py - Sistem login dan logout.
+
+Aturan login:
+  - Banyak akun, tiap akun punya username, password (disimpan sebagai hash
+    SHA-256, bukan teks biasa), dan role: "admin" atau "kasir".
+  - Salah memasukkan username/password 3 kali -> terkunci 30 detik,
+    lalu hitungan percobaan diulang dari 0.
+  - Mengetik "keluar" pada username menutup program.
+"""
 
 import hashlib
 import sys
@@ -9,17 +18,22 @@ import validator
 MAKS_PERCOBAAN = 3
 JEDA_DETIK = 30
 
+# Nomor menu yang boleh dibuka oleh tiap peran.
 HAK_AKSES = {
     "admin": ["1", "2", "3", "4", "5", "6"],
     "kasir": ["2", "3", "4", "6"],
 }
 
+# Akun yang dibuat otomatis saat program dijalankan pertama kali.
 AKUN_AWAL = [
     ("admin", "admin123", "admin"),
     ("kasir", "kasir123", "kasir"),
 ]
 
 
+# ---------------------------------------------------------------------------
+# Logika (tanpa input/print)
+# ---------------------------------------------------------------------------
 def hash_password(password):
     """Mengubah password menjadi hash SHA-256 (teks heksadesimal 64 karakter)."""
     return hashlib.sha256(password.encode("utf-8")).hexdigest()
@@ -61,18 +75,21 @@ def siapkan_akun_awal():
     return data_manager.simpan_admin(data_admin)
 
 
+# ---------------------------------------------------------------------------
+# Tampilan / interaksi
+# ---------------------------------------------------------------------------
 def bersihkan_ketikan():
     """Membuang ketikan yang masuk selama jeda, supaya input benar-benar diblokir."""
     try:
-        import msvcrt  
+        import msvcrt  # hanya ada di Windows
         while msvcrt.kbhit():
             msvcrt.getch()
     except ImportError:
         try:
-            import termios  
+            import termios  # macOS / Linux
             termios.tcflush(sys.stdin, termios.TCIFLUSH)
         except Exception:
-            pass  
+            pass  # bukan terminal sungguhan (misalnya IDE): abaikan saja
 
 
 def jalankan_jeda(detik=None):

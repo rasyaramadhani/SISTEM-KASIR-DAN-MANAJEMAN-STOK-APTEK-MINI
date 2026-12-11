@@ -1,3 +1,13 @@
+"""main.py - Program utama dan navigasi menu Apotek Mini.
+
+Cara menjalankan (dari dalam folder apotek_mini):
+    python main.py
+
+File ini hanya mengatur alur: login -> menu utama -> memanggil modul lain.
+Seluruh logika ada di auth.py, obat.py, kasir.py, statistik.py,
+data_manager.py, dan validator.py.
+"""
+
 import auth
 import data_manager
 import kasir
@@ -27,7 +37,7 @@ def siapkan_awal():
         print("\n  Pemakaian pertama: akun awal telah dibuat.")
         print("    Admin : username 'admin' / password 'admin123'")
         print("    Kasir : username 'kasir' / password 'kasir123'")
-        if not data_manager.baca_obat():  
+        if not data_manager.baca_obat():  # obat contoh hanya jika obat.csv masih kosong
             obat.isi_data_contoh()
             print("  8 obat contoh juga ditambahkan agar fitur bisa langsung dicoba.")
     return True

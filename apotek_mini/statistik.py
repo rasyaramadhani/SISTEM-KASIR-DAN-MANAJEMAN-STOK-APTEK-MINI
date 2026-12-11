@@ -15,6 +15,9 @@ BATAS_HARI_EXP = 30      # kedaluwarsa dalam 30 hari = segera expired
 BANYAK_RIWAYAT = 20      # jumlah transaksi terbaru yang ditampilkan
 
 
+# ---------------------------------------------------------------------------
+# Logika perhitungan (tanpa input/print)
+# ---------------------------------------------------------------------------
 def obat_stok_tipis(data_obat, batas=BATAS_STOK_TIPIS):
     """Mengembalikan list obat yang stoknya <= batas."""
     hasil = []
@@ -127,6 +130,9 @@ def ambil_stok(data):
     return data["stok"]
 
 
+# ---------------------------------------------------------------------------
+# Tampilan
+# ---------------------------------------------------------------------------
 def tampilkan_peringatan_singkat():
     """Mencetak ringkasan peringatan (jika ada) di atas menu utama."""
     ringkasan = ringkasan_peringatan(data_manager.baca_obat())
